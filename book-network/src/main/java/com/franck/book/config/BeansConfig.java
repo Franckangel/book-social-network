@@ -19,6 +19,8 @@ public class BeansConfig {
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
         authenticationProvider.setUserDetailsService(userDetailsService);
+        // When spring performs the checks he will verify if the raw password matches the hashed password
+        // if they don't match the user will not be authenticated
         authenticationProvider.setPasswordEncoder(passwordEncoder());
         return authenticationProvider;
     }
